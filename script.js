@@ -18,6 +18,7 @@ const IDB_DB_NAME = 'LaCavernaDelNigromanteDB';
 const IDB_STORE_NAME = 'cards_store';
 const IDB_CARDS_KEY = 'all_cards_v3';
 const TWENTY_DAYS_MS = 20 * 24 * 60 * 60 * 1000;
+const PUBLIC_SITE_URL = 'https://bastintorres.github.io/la-caverna-del-nigromante/';
 
 const ADMIN_CANONICAL_KEYS = ['RADIACTIVO_MC', 'RADIACTIVOMC', 'RADIACTIVO MC'];
 
@@ -413,9 +414,10 @@ const siteShareUrlInput = document.getElementById('siteShareUrlInput');
 const copySiteLinkBtn = document.getElementById('copySiteLinkBtn');
 
 if (copySiteLinkBtn && siteShareUrlInput) {
-    const shareUrl = siteShareUrlInput.value || 'https://www.lacavernadelnigromanteV.com';
+    siteShareUrlInput.value = PUBLIC_SITE_URL;
 
     copySiteLinkBtn.addEventListener('click', async () => {
+        const shareUrl = siteShareUrlInput.value || PUBLIC_SITE_URL;
         siteShareUrlInput.select();
         siteShareUrlInput.setSelectionRange(0, shareUrl.length);
 
