@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta | La Caverna del Nigromante</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
+    <link rel="canonical" href="https://www.lacavernadelnigromanteV.com/registro.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Metal+Mania&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home-page">
+
+    <header>
+        <a href="index.html" class="nav-brand">
+            <img src="logo.jpg" alt="Logo La Caverna del Nigromante" class="nav-logo">
+            <span>LA CAVERNA DEL NIGROMANTE</span>
+        </a>
+        <nav>
+            <a href="index.html" id="navHomeLink">Inicio</a>
+            <a href="proxima-fecha.html" id="navDateLink" class="gated-nav">Próxima Fecha</a>
+            <a href="tabla.html" id="navTableLink" class="gated-nav">Podio y Tabla</a>
+            <a href="cartas.html" id="navCardsLink" class="gated-nav">Cartas</a>
+            <a href="registro.html" id="navRegisterLink" class="gated-nav">Editar Perfil</a>
+            <button id="auraToggle" class="btn-aura" type="button">Aura: Normal</button>
+
+            <a href="registro.html" id="userProfileWidget" class="profile-widget hidden" title="Editar perfil">
+                <img id="headerAvatar" src="logo.jpg" alt="Foto de perfil">
+                <span id="headerAkaTooltip" class="aka-tooltip">AKA</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="register-container">
+        <div class="register-box">
+            <h1 class="register-title" id="formHeading">Forja tu <span>Cuenta MC</span></h1>
+            <p class="register-subtitle">La foto de perfil y todos los campos son obligatorios excepto el CREW.</p>
+
+            <form id="profileForm" class="profile-form" novalidate>
+                <div class="avatar-upload-group">
+                    <div class="avatar-preview-ring" id="avatarRing">
+                        <img id="avatarPreview" src="logo.jpg" alt="Vista previa de perfil">
+                    </div>
+                    <label for="avatarInput" class="btn-upload">Subir Foto de Perfil *</label>
+                    <input type="file" id="avatarInput" accept="image/*" required hidden>
+                    <span id="avatarErrorMsg" class="error-msg hidden">LA FOTO DE PERFIL ES OBLIGATORIA, SUBE UNA IMAGEN</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="akaInput">AKA (Nombre Artístico Único) *</label>
+                    <input type="text" id="akaInput" placeholder="Ej: RADIACTIVOMC" required maxlength="25">
+                    <span id="akaRequiredMsg" class="error-msg hidden">EL AKA ES OBLIGATORIO</span>
+                    <span id="akaErrorMsg" class="error-msg hidden">ESTE AKA YA ESTÁ EN USO, POR FAVOR INGRESA OTRO</span>
+                    <span id="akaLockMsg" class="lock-msg hidden"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="crewInput">CREW / Colectivo (Opcional)</label>
+                    <input type="text" id="crewInput" placeholder="Opcional — Déjalo vacío si no tienes crew" maxlength="35">
+                </div>
+
+                <div class="form-group">
+                    <label for="regionSelect">Región (Chile) *</label>
+                    <select id="regionSelect" required>
+                        <option value="" disabled selected>Selecciona tu región...</option>
+                        <option value="Región de Arica y Parinacota">Región de Arica y Parinacota</option>
+                        <option value="Región de Tarapacá">Región de Tarapacá</option>
+                        <option value="Región de Antofagasta">Región de Antofagasta</option>
+                        <option value="Región de Atacama">Región de Atacama</option>
+                        <option value="Región de Coquimbo">Región de Coquimbo</option>
+                        <option value="Región de Valparaíso">Región de Valparaíso</option>
+                        <option value="Región Metropolitana de Santiago">Región Metropolitana de Santiago</option>
+                        <option value="Región del Libertador General Bernardo O'Higgins">Región del Libertador General Bernardo O'Higgins</option>
+                        <option value="Región del Maule">Región del Maule</option>
+                        <option value="Región de Ñuble">Región de Ñuble</option>
+                        <option value="Región del Biobío">Región del Biobío</option>
+                        <option value="Región de La Araucanía">Región de La Araucanía</option>
+                        <option value="Región de Los Ríos">Región de Los Ríos</option>
+                        <option value="Región de Los Lagos">Región de Los Lagos</option>
+                        <option value="Región de Aysén del General Carlos Ibáñez del Campo">Región de Aysén del General Carlos Ibáñez del Campo</option>
+                        <option value="Región de Magallanes y de la Antártica Chilena">Región de Magallanes y de la Antártica Chilena</option>
+                    </select>
+                    <span id="regionErrorMsg" class="error-msg hidden">DEBES SELECCIONAR UNA REGIÓN</span>
+                </div>
+
+                <div class="form-group hidden" id="cityGroup">
+                    <label for="cityInput">Ciudad o Pueblo *</label>
+                    <input type="text" id="cityInput" placeholder="Escribe tu ciudad, comuna o pueblo...">
+                    <span id="cityErrorMsg" class="error-msg hidden">DEBES ESCRIBIR TU CIUDAD O PUEBLO</span>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit" id="submitProfileBtn">Crear Cuenta</button>
+                <button type="button" class="btn-logout hidden" id="logoutBtn">Cerrar sesión / Crear otra cuenta</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="confirmModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>¿Confirmar tu <span>Cuenta</span>?</h2>
+            <p class="modal-text">
+                ¿Quieres cambiar algo de tu perfil antes de finalizar?
+            </p>
+            <div class="modal-summary" id="modalSummary"></div>
+            <p class="modal-warning">
+                ⚠️ Recuerda: Una vez creada tu cuenta, <strong>no podrás cambiar tu AKA durante 20 días</strong>.
+            </p>
+            <div class="modal-actions">
+                <button type="button" id="cancelConfirmBtn" class="btn-secondary">Cambiar algo</button>
+                <button type="button" id="finalConfirmBtn" class="btn-primary">Listo, crear cuenta</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-credits">
+            <p>CREADOR DE LA CAVERNA DEL NIGROMANTE: <span class="credit-radio">RADIACTIVOMC ☢️</span></p>
+            <p>CREADORA DEL LOGO: <span class="credit-rojita">ROJITA MC 🧟</span></p>
+            <p>CREADOR DE LA PÁGINA: <span class="credit-radio">RADIACTIVO MC ☢️</span></p>
+        </div>
+        <p class="footer-copy">© 2026 La Caverna del Nigromante — www.lacavernadelnigromanteV.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

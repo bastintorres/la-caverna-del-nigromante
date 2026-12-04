@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas MC | La Caverna del Nigromante</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
+    <link rel="canonical" href="https://www.lacavernadelnigromanteV.com/cartas.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Metal+Mania&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home-page">
+
+    <header>
+        <a href="index.html" class="nav-brand">
+            <img src="logo.jpg" alt="Logo La Caverna del Nigromante" class="nav-logo">
+            <span>LA CAVERNA DEL NIGROMANTE</span>
+        </a>
+        <nav>
+            <a href="index.html" id="navHomeLink">Inicio</a>
+            <a href="proxima-fecha.html" id="navDateLink" class="gated-nav">Próxima Fecha</a>
+            <a href="tabla.html" id="navTableLink" class="gated-nav">Podio y Tabla</a>
+            <a href="fechas.html" id="navDatesHistoryLink" class="gated-nav admin-only-nav hidden">Fechas</a>
+            <a href="fechas.html#admin-panel" id="navAdminPanelLink" class="gated-nav admin-only-nav hidden">Administrador</a>
+            <a href="cartas.html" id="navCardsLink" class="gated-nav">Cartas</a>
+            <a href="registro.html" id="navRegisterLink" class="gated-nav">Editar Perfil</a>
+            <button id="auraToggle" class="btn-aura" type="button">Aura: Normal</button>
+
+            <a href="registro.html" id="userProfileWidget" class="profile-widget hidden" title="Editar perfil">
+                <img id="headerAvatar" src="logo.jpg" alt="Foto de perfil">
+                <span id="headerAkaTooltip" class="aka-tooltip">AKA</span>
+            </a>
+            <button id="homeLogoutBtn" class="btn-logout hidden" type="button">Cerrar Sesión</button>
+        </nav>
+    </header>
+
+    <main class="section-page">
+        <h1 class="section-title">CARTAS DE <span>COMPETIDORES</span></h1>
+        <p class="subtitle">Haz clic sobre cualquier carta para verla en grande.</p>
+
+        <!-- Grilla de Cartas -->
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <div class="cta-group">
+            <a href="tabla.html" class="btn-secondary">Ver Podio y Tabla</a>
+            <a href="index.html" class="btn-secondary">← Volver al Inicio</a>
+        </div>
+    </main>
+
+    <!-- Visor en grande al seleccionar una carta -->
+    <div id="cardZoomModal" class="zoom-modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="zoom-modal-box" id="zoomModalBox">
+            <button type="button" id="closeZoomModalBtn" class="zoom-close-btn" aria-label="Cerrar carta">✕</button>
+            <img id="zoomModalImage" src="logo.jpg" alt="Carta ampliada">
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-credits">
+            <p>CREADOR DE LA CAVERNA DEL NIGROMANTE: <span class="credit-radio">RADIACTIVOMC ☢️</span></p>
+            <p>CREADORA DEL LOGO: <span class="credit-rojita">ROJITA MC 🧟</span></p>
+            <p>CREADOR DE LA PÁGINA: <span class="credit-radio">RADIACTIVO MC ☢️</span></p>
+        </div>
+        <p class="footer-copy">© 2026 La Caverna del Nigromante — www.lacavernadelnigromanteV.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
