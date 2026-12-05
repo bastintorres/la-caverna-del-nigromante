@@ -41,9 +41,11 @@ body {
     width: 100%;
 }
 
-body.home-page {
+body.home-page,
+body.register-page,
+body.caverna-bg-page {
     background-image:
-        linear-gradient(to bottom, rgba(5, 7, 5, 0.72) 0%, rgba(5, 7, 5, 0.58) 45%, rgba(5, 7, 5, 0.92) 100%),
+        linear-gradient(to bottom, rgba(5, 7, 5, 0.72) 0%, rgba(5, 7, 5, 0.52) 45%, rgba(5, 7, 5, 0.9) 100%),
         url('logo-banner.jpeg');
     background-size: cover;
     background-position: center top;
@@ -51,7 +53,9 @@ body.home-page {
     background-repeat: no-repeat;
 }
 
-body.home-page.overcharge {
+body.home-page.overcharge,
+body.register-page.overcharge,
+body.caverna-bg-page.overcharge {
     background-image:
         linear-gradient(to bottom, rgba(5, 7, 5, 0.56) 0%, rgba(18, 42, 0, 0.42) 45%, rgba(5, 7, 5, 0.86) 100%),
         url('logo-banner.jpeg');
@@ -273,7 +277,6 @@ body.overcharge .btn-aura {
     text-shadow: 0 4px 18px rgba(0, 0, 0, 1), 0 0 24px rgba(140, 255, 0, calc(var(--glow-strength) + 0.25));
 }
 
-/* Recuadro de enlace para copiar y compartir */
 .share-link-box {
     display: flex;
     align-items: center;
@@ -415,61 +418,6 @@ body.overcharge .btn-aura {
     align-items: center;
 }
 
-/* Apartado de Fechas (fechas.html) */
-.dates-history-wrapper {
-    width: 100%;
-    max-width: 960px;
-    margin-bottom: 2.2rem;
-}
-
-.dates-history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-}
-
-.fecha-history-card {
-    background: rgba(16, 20, 16, 0.94);
-    border: 1.5px solid var(--stone-border);
-    border-top: 3px solid var(--neon-green);
-    border-radius: 12px;
-    padding: 1.25rem;
-    text-align: left;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
-}
-
-.fecha-history-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-bottom: 1rem;
-}
-
-.fecha-history-title {
-    font-family: 'Metal Mania', cursive;
-    font-size: 1.45rem;
-    letter-spacing: 1.5px;
-    color: var(--neon-green);
-}
-
-.fecha-history-actions {
-    display: flex;
-    gap: 0.55rem;
-    flex-wrap: wrap;
-}
-
-.fecha-empty-msg {
-    background: rgba(16, 20, 16, 0.9);
-    border: 1px dashed var(--stone-border);
-    border-radius: 10px;
-    padding: 1.8rem 1.2rem;
-    color: var(--muted-gray);
-    font-size: 0.92rem;
-}
-
-/* Panel de Administrador */
 .dev-studio-panel {
     width: 100%;
     max-width: 920px;
@@ -569,17 +517,6 @@ body.overcharge .btn-aura {
     flex-wrap: wrap;
 }
 
-.dev-point-controls input {
-    width: 84px;
-    background: var(--bg-stone);
-    color: var(--neon-green);
-    border: 1px solid var(--stone-border);
-    border-radius: 4px;
-    padding: 0.38rem 0.5rem;
-    font-weight: 800;
-    font-size: 0.84rem;
-}
-
 .dev-card-form {
     display: flex;
     flex-direction: column;
@@ -660,7 +597,6 @@ body.overcharge .btn-aura {
     flex-wrap: wrap;
 }
 
-/* Grilla de Cartas — Imagen limpia de la carta */
 .cards-grid {
     width: 100%;
     display: grid;
@@ -702,7 +638,6 @@ body.overcharge .btn-aura {
     display: block;
 }
 
-/* Modal para ver la carta en grande */
 .zoom-modal-overlay {
     position: fixed;
     inset: 0;
@@ -918,12 +853,118 @@ body.overcharge .btn-aura {
     display: block;
 }
 
+.register-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem 0.9rem 2.6rem;
+    width: 100%;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(12, 16, 12, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--stone-border);
+    border-top: 3px solid var(--neon-green);
+    border-radius: 12px;
+    padding: 1.6rem 1.25rem;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.9), 0 0 22px rgba(140, 255, 0, 0.16);
+}
+
+.register-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.25rem, 4.5vw, 1.65rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.45rem;
+}
+
+.register-title span {
+    color: var(--neon-green);
+}
+
+.register-subtitle {
+    text-align: center;
+    color: var(--muted-gray);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.avatar-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-bottom: 1.1rem;
+    width: 100%;
+}
+
+.avatar-ring {
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    min-height: 96px;
+    max-width: 96px;
+    max-height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid var(--neon-green);
+    background: var(--bg-void);
+    box-shadow: 0 0 18px rgba(140, 255, 0, 0.55);
+    flex-shrink: 0;
+}
+
+.avatar-ring img,
+#avatarPreview {
+    width: 96px !important;
+    height: 96px !important;
+    max-width: 96px !important;
+    max-height: 96px !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+}
+
+.register-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+    width: 100%;
+}
+
+.field-error {
+    color: var(--danger-red);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.field-hint {
+    color: var(--warning-amber);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.42rem;
     animation: fadeInField 0.3s ease;
     min-width: 0;
+    margin-bottom: 0.9rem;
 }
 
 @keyframes fadeInField {
@@ -932,7 +973,7 @@ body.overcharge .btn-aura {
 }
 
 .form-group label {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.7px;
@@ -947,7 +988,7 @@ body.overcharge .btn-aura {
     border-radius: 5px;
     padding: 0.75rem 0.85rem;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     outline: none;
     transition: border-color 0.25s, box-shadow 0.25s;
     width: 100%;
@@ -1022,34 +1063,75 @@ footer {
 
 @media (max-width: 768px) {
     header {
-        padding: 0.7rem 3.5%;
+        padding: 0.65rem 3.5%;
+    }
+
+    .nav-brand {
+        font-size: 1rem;
+        gap: 0.5rem;
+    }
+
+    .nav-logo {
+        width: 32px;
+        height: 32px;
     }
 
     nav {
         width: 100%;
         justify-content: flex-start;
-        gap: 0.55rem 0.85rem;
-        padding-top: 0.25rem;
+        gap: 0.45rem 0.65rem;
+        padding-top: 0.2rem;
     }
 
     nav a {
-        font-size: 0.72rem;
-        letter-spacing: 0.5px;
+        font-size: 0.68rem;
+        letter-spacing: 0.4px;
+        padding: 4px 6px;
     }
 
     .btn-aura {
-        padding: 0.36rem 0.65rem;
-        font-size: 0.68rem;
+        padding: 0.34rem 0.6rem;
+        font-size: 0.66rem;
     }
 
     .btn-logout {
-        padding: 0.36rem 0.65rem;
-        font-size: 0.68rem;
+        padding: 0.34rem 0.6rem;
+        font-size: 0.66rem;
     }
 
     .profile-widget img {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .register-main {
+        padding: 1.15rem 0.75rem 2rem;
+        align-items: flex-start;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+        padding: 1.25rem 0.95rem;
+        border-radius: 10px;
+    }
+
+    .avatar-ring {
+        width: 88px;
+        height: 88px;
+        min-width: 88px;
+        min-height: 88px;
+        max-width: 88px;
+        max-height: 88px;
+    }
+
+    .avatar-ring img,
+    #avatarPreview {
+        width: 88px !important;
+        height: 88px !important;
+        max-width: 88px !important;
+        max-height: 88px !important;
     }
 
     .hero {
@@ -1084,7 +1166,9 @@ footer {
         gap: 0.85rem;
     }
 
-    body.home-page {
+    body.home-page,
+    body.register-page,
+    body.caverna-bg-page {
         background-attachment: scroll;
     }
 }
