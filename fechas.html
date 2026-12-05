@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fechas y Administrador | La Caverna del Nigromante</title>
+    <title>Fechas | La Caverna del Nigromante</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
     <link rel="canonical" href="https://www.lacavernadelnigromanteV.com/fechas.html">
@@ -24,7 +24,7 @@
             <a href="proxima-fecha.html" id="navDateLink" class="gated-nav">Próxima Fecha</a>
             <a href="tabla.html" id="navTableLink" class="gated-nav">Podio y Tabla</a>
             <a href="fechas.html" id="navDatesHistoryLink" class="gated-nav admin-only-nav hidden">Fechas</a>
-            <a href="fechas.html#admin-panel" id="navAdminPanelLink" class="gated-nav admin-only-nav hidden">Administrador</a>
+            <a href="administrador.html" id="navAdminPanelLink" class="gated-nav admin-only-nav hidden">Administrador</a>
             <a href="cartas.html" id="navCardsLink" class="gated-nav">Cartas</a>
             <a href="registro.html" id="navRegisterLink" class="gated-nav">Editar Perfil</a>
             <button id="auraToggle" class="btn-aura" type="button">Aura: Normal</button>
@@ -38,8 +38,8 @@
     </header>
 
     <main class="section-page">
-        <h1 class="section-title">FECHAS Y <span>ADMINISTRADOR</span></h1>
-        <p class="subtitle">Historial de jornadas (Fecha 1, Fecha 2, Fecha 3, Fecha 4...) y panel exclusivo de administración.</p>
+        <h1 class="section-title">FECHAS <span>GUARDADAS</span></h1>
+        <p class="subtitle">Historial de jornadas (Fecha 1, Fecha 2, Fecha 3, Fecha 4...) y publicación de flyer para Próxima Fecha.</p>
 
         <!-- Historial de Fechas guardadas -->
         <section id="datesHistorySection" class="dates-history-wrapper">
@@ -47,38 +47,35 @@
             <div id="datesHistoryList" class="dates-history-list"></div>
         </section>
 
-        <!-- Panel exclusivo del administrador -->
-        <div id="admin-panel" class="admin-anchor-wrap">
-            <!-- Subir Flyer a Próxima Fecha -->
-            <section id="devFlyerStudio" class="dev-studio-panel hidden">
-                <div class="dev-studio-header">
-                    <h2>📢 SUBIR FLYER — PRÓXIMA FECHA</h2>
+        <!-- Subir Flyer a Próxima Fecha -->
+        <section id="devFlyerStudio" class="dev-studio-panel">
+            <div class="dev-studio-header">
+                <h2>📢 SUBIR FLYER — PRÓXIMA FECHA</h2>
+            </div>
+
+            <form id="devFlyerForm" class="dev-card-form" novalidate>
+                <div class="dev-image-drop-box">
+                    <div class="dev-image-controls">
+                        <label for="devFlyerImageInput" class="dev-upload-label">
+                            🖼️ SELECCIONAR FLYER DE LA FECHA
+                        </label>
+                        <input type="file" id="devFlyerImageInput" accept="image/*" class="dev-file-input">
+                        <span class="dev-upload-hint">Al pulsar Subir Fecha se publicará automáticamente en Próxima Fecha.</span>
+                    </div>
+
+                    <div class="dev-card-live-preview">
+                        <span class="preview-tag">VISTA PREVIA FLYER</span>
+                        <div class="dev-preview-frame" id="devFlyerPreviewFrame">
+                            <img id="devFlyerImgPreview" src="logo-banner.jpeg" alt="Vista previa del flyer">
+                        </div>
+                    </div>
                 </div>
 
-                <form id="devFlyerForm" class="dev-card-form" novalidate>
-                    <div class="dev-image-drop-box">
-                        <div class="dev-image-controls">
-                            <label for="devFlyerImageInput" class="dev-upload-label">
-                                🖼️ SELECCIONAR FLYER DE LA FECHA
-                            </label>
-                            <input type="file" id="devFlyerImageInput" accept="image/*" class="dev-file-input">
-                            <span class="dev-upload-hint">Al pulsar Subir Fecha se publicará automáticamente en Próxima Fecha.</span>
-                        </div>
-
-                        <div class="dev-card-live-preview">
-                            <span class="preview-tag">VISTA PREVIA FLYER</span>
-                            <div class="dev-preview-frame" id="devFlyerPreviewFrame">
-                                <img id="devFlyerImgPreview" src="logo-banner.jpeg" alt="Vista previa del flyer">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="dev-form-actions">
-                        <button type="submit" class="btn-primary" id="uploadNextDateBtn">Subir Fecha</button>
-                    </div>
-                </form>
-            </section>
-        </div>
+                <div class="dev-form-actions">
+                    <button type="submit" class="btn-primary" id="uploadNextDateBtn">Subir Fecha</button>
+                </div>
+            </form>
+        </section>
 
         <div class="cta-group">
             <a href="tabla.html" class="btn-primary">Ver Podio y Tabla</a>

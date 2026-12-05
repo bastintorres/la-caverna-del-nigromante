@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | La Caverna del Nigromante</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
+    <link rel="canonical" href="https://www.lacavernadelnigromanteV.com/administrador.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Metal+Mania&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home-page">
+
+    <header>
+        <a href="index.html" class="nav-brand">
+            <img src="logo.jpg" alt="Logo La Caverna del Nigromante" class="nav-logo">
+            <span>LA CAVERNA DEL NIGROMANTE</span>
+        </a>
+        <nav>
+            <a href="index.html" id="navHomeLink">Inicio</a>
+            <a href="proxima-fecha.html" id="navDateLink" class="gated-nav">Próxima Fecha</a>
+            <a href="tabla.html" id="navTableLink" class="gated-nav">Podio y Tabla</a>
+            <a href="fechas.html" id="navDatesHistoryLink" class="gated-nav admin-only-nav hidden">Fechas</a>
+            <a href="administrador.html" id="navAdminPanelLink" class="gated-nav admin-only-nav hidden">Administrador</a>
+            <a href="cartas.html" id="navCardsLink" class="gated-nav">Cartas</a>
+            <a href="registro.html" id="navRegisterLink" class="gated-nav">Editar Perfil</a>
+            <button id="auraToggle" class="btn-aura" type="button">Aura: Normal</button>
+
+            <a href="registro.html" id="userProfileWidget" class="profile-widget hidden" title="Editar perfil">
+                <img id="headerAvatar" src="logo.jpg" alt="Foto de perfil">
+                <span id="headerAkaTooltip" class="aka-tooltip">AKA</span>
+            </a>
+            <button id="homeLogoutBtn" class="btn-logout hidden" type="button">Cerrar Sesión</button>
+        </nav>
+    </header>
+
+    <main class="section-page">
+        <h1 class="section-title"><span>ADMINISTRADOR</span></h1>
+        <p class="subtitle">Panel exclusivo de administración para gestionar cartas, podios y tabla de puntos.</p>
+
+        <div id="admin-panel" class="admin-anchor-wrap">
+            <!-- Estudio de Cartas -->
+            <section id="devCardStudio" class="dev-studio-panel">
+                <div class="dev-studio-header">
+                    <h2>🛠️ ESTUDIO DE CARTAS — ADMINISTRADOR</h2>
+                    <button type="button" id="resetDevFormBtn" class="btn-secondary btn-mini">+ Nueva Carta</button>
+                </div>
+
+                <form id="devCardForm" class="dev-card-form" novalidate>
+                    <input type="hidden" id="devCardId">
+
+                    <div class="dev-image-drop-box">
+                        <div class="dev-image-controls">
+                            <label for="devCardImageInput" class="dev-upload-label">
+                                📷 SUBIR IMAGEN DE LA CARTA
+                            </label>
+                            <input type="file" id="devCardImageInput" accept="image/*" class="dev-file-input">
+                            <span class="dev-upload-hint">Sube la imagen de la carta (ya con sus estadísticas integradas).</span>
+
+                            <div class="form-group">
+                                <label for="devCardColor">Color del Borde - Aura de la Carta</label>
+                                <select id="devCardColor">
+                                    <optgroup label="Colores Base y Clásicos">
+                                        <option value="#00d856">Verde Esmeralda</option>
+                                        <option value="#8cff00">Verde Neón Caverna</option>
+                                        <option value="#ff3b3b">Rojo Sangre</option>
+                                        <option value="#ffffff">Blanco Puro</option>
+                                        <option value="#00a8ff">Azul Eléctrico</option>
+                                        <option value="#b84dff">Morado Nigromante</option>
+                                        <option value="#ffd000">Dorado Campeón</option>
+                                        <option value="#ff7b00">Naranja Calle</option>
+                                        <option value="#00f0d8">Cian Urbano</option>
+                                        <option value="#ff3ea5">Rosa Neón</option>
+                                    </optgroup>
+                                    <optgroup label="Tonos Oscuros">
+                                        <option value="#14532d">Oscuro — Verde Bosque Profundo</option>
+                                        <option value="#7f1d1d">Oscuro — Rojo Vino / Sangre Oscura</option>
+                                        <option value="#4c1d95">Oscuro — Morado Abismo</option>
+                                        <option value="#1e3a8a">Oscuro — Azul Medianoche</option>
+                                        <option value="#78350f">Oscuro — Bronce / Tierra Quemada</option>
+                                        <option value="#1f2937">Oscuro — Gris Carbón</option>
+                                    </optgroup>
+                                    <optgroup label="Tonos Claros">
+                                        <option value="#bbf7d0">Claro — Verde Menta Suave</option>
+                                        <option value="#d9f99d">Claro — Verde Lima Pastel</option>
+                                        <option value="#bae6fd">Claro — Celeste Cielo</option>
+                                        <option value="#fbcfe8">Claro — Rosa Claro</option>
+                                        <option value="#fef08a">Claro — Amarillo Luz</option>
+                                        <option value="#e9d5ff">Claro — Lavanda Claro</option>
+                                    </optgroup>
+                                    <optgroup label="Combinaciones">
+                                        <option value="#00c853">Combinación — Verde y Blanco</option>
+                                        <option value="#a3e635">Combinación — Verde Neón y Rojo</option>
+                                        <option value="#a855f7">Combinación — Morado y Cian</option>
+                                        <option value="#f59e0b">Combinación — Dorado y Rojo</option>
+                                        <option value="#38bdf8">Combinación — Azul y Verde Lima</option>
+                                        <option value="#fb7185">Combinación — Coral y Blanco</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="dev-card-live-preview">
+                            <span class="preview-tag">VISTA PREVIA</span>
+                            <div class="dev-preview-frame" id="devPreviewFrame">
+                                <img id="devCardImgPreview" src="logo.jpg" alt="Vista previa de carta">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dev-form-actions">
+                        <button type="submit" class="btn-primary" id="saveDevCardBtn">Guardar Carta</button>
+                        <button type="button" class="btn-logout hidden" id="deleteDevCardBtn">Eliminar Carta</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Podio por Fecha y Tabla de Puntos -->
+            <section id="devTableStudio" class="dev-studio-panel">
+                <div class="dev-studio-header">
+                    <h2>🏆 PODIO POR FECHA Y TABLA DE PUNTOS — ADMINISTRADOR</h2>
+                </div>
+
+                <div class="dev-podium-config-box">
+                    <div class="dev-podium-config-grid">
+                        <div class="form-group">
+                            <label for="podiumRoundInput">Jornada / Fecha</label>
+                            <input type="text" id="podiumRoundInput" placeholder="Ej: Fecha 1" maxlength="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="podiumFirstSelect">1° Lugar (Podio)</label>
+                            <select id="podiumFirstSelect"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="podiumSecondSelect">2° Lugar (Podio)</label>
+                            <select id="podiumSecondSelect"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="podiumThirdSelect">3° Lugar (Podio)</label>
+                            <select id="podiumThirdSelect"></select>
+                        </div>
+                    </div>
+                    <div class="dev-point-controls">
+                        <button type="button" id="savePodiumRoundBtn" class="btn-primary btn-mini">Guardar Podio Jornada</button>
+                        <button type="button" id="resetPodiumRoundBtn" class="btn-logout">Dejar en Próximamente</button>
+                    </div>
+                </div>
+
+                <div id="devPointsEditorList" class="dev-points-list"></div>
+            </section>
+        </div>
+
+        <div class="cta-group">
+            <a href="tabla.html" class="btn-primary">Ver Podio y Tabla</a>
+            <a href="cartas.html" class="btn-secondary">Ver Cartas</a>
+            <a href="index.html" class="btn-secondary">← Volver al Inicio</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-credits">
+            <p>CREADOR DE LA CAVERNA DEL NIGROMANTE: <span class="credit-radio">RADIACTIVOMC ☢️</span></p>
+            <p>CREADORA DEL LOGO: <span class="credit-rojita">ROJITA MC 🧟</span></p>
+            <p>CREADOR DE LA PÁGINA: <span class="credit-radio">RADIACTIVO MC ☢️</span></p>
+        </div>
+        <p class="footer-copy">© 2026 La Caverna del Nigromante — www.lacavernadelnigromanteV.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

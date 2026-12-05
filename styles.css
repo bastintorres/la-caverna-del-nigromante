@@ -411,6 +411,20 @@ body.overcharge .btn-aura {
     padding: 0 0.25rem;
 }
 
+.dates-history-wrapper,
+.next-date-flyer-wrapper {
+    width: 100%;
+    max-width: 920px;
+    margin-bottom: 2rem;
+}
+
+.dates-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    text-align: left;
+}
+
 .admin-anchor-wrap {
     width: 100%;
     display: flex;
@@ -1216,6 +1230,19 @@ footer {
     .profile-widget img {
         width: 32px;
         height: 32px;
+    }
+
+    .section-page {
+        padding: 1.5rem 0.85rem 2.5rem;
+    }
+
+    .dev-studio-panel {
+        padding: 1rem 0.85rem;
+        border-radius: 10px;
+    }
+
+    .dev-points-list {
+        grid-template-columns: 1fr;
     }
 
     .register-main,
