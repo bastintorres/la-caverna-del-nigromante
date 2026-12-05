@@ -853,7 +853,9 @@ body.overcharge .btn-aura {
     display: block;
 }
 
-.register-main {
+/* === REGISTRO / PERFIL MC (PC Y MÓVIL IDÉNTICOS) === */
+.register-main,
+.register-container {
     flex: 1;
     display: flex;
     align-items: center;
@@ -862,22 +864,23 @@ body.overcharge .btn-aura {
     width: 100%;
 }
 
-.register-card {
+.register-card,
+.register-box {
     width: 100%;
-    max-width: 480px;
+    max-width: 470px;
     margin: 0 auto;
-    background: rgba(12, 16, 12, 0.94);
+    background: rgba(12, 16, 12, 0.93);
     backdrop-filter: blur(8px);
     border: 1.5px solid var(--stone-border);
     border-top: 3px solid var(--neon-green);
     border-radius: 12px;
-    padding: 1.8rem 1.5rem;
+    padding: 1.8rem 1.55rem;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.92), 0 0 24px rgba(140, 255, 0, 0.16);
 }
 
 .register-title {
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    font-size: clamp(1.3rem, 3.2vw, 1.7rem);
     font-weight: 900;
     text-transform: uppercase;
     text-align: center;
@@ -892,20 +895,21 @@ body.overcharge .btn-aura {
 .register-subtitle {
     text-align: center;
     color: var(--muted-gray);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     line-height: 1.45;
     margin-bottom: 1.35rem;
 }
 
 .register-form,
-.register-card form {
+.profile-form {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
 }
 
-.avatar-upload-box {
+.avatar-upload-box,
+.avatar-upload-group {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -917,7 +921,8 @@ body.overcharge .btn-aura {
 }
 
 .avatar-ring,
-.avatar-preview-wrap {
+.avatar-preview-ring,
+#avatarRing {
     width: 96px;
     height: 96px;
     min-width: 96px;
@@ -929,12 +934,13 @@ body.overcharge .btn-aura {
     overflow: hidden;
     border: 2.5px solid var(--neon-green);
     background: var(--bg-void);
-    box-shadow: 0 0 18px rgba(140, 255, 0, 0.55);
+    box-shadow: 0 0 18px rgba(140, 255, 0, 0.65);
     flex-shrink: 0;
 }
 
 .avatar-ring img,
-.avatar-preview-wrap img,
+.avatar-preview-ring img,
+#avatarRing img,
 #avatarPreview {
     width: 96px !important;
     height: 96px !important;
@@ -948,6 +954,33 @@ body.overcharge .btn-aura {
     display: block !important;
 }
 
+.btn-upload {
+    display: inline-block;
+    background: rgba(5, 7, 5, 0.88);
+    color: var(--neon-green);
+    border: 1.5px solid var(--neon-green);
+    padding: 0.45rem 0.95rem;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-upload:hover {
+    background: var(--neon-green);
+    color: var(--bg-void);
+    box-shadow: 0 0 14px rgba(140, 255, 0, 0.7);
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 0.35rem;
+}
+
 .register-actions {
     display: flex;
     flex-direction: column;
@@ -956,15 +989,17 @@ body.overcharge .btn-aura {
     width: 100%;
 }
 
-.field-error {
+.field-error,
+.error-msg {
     color: var(--danger-red);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
 }
 
-.field-hint {
+.field-hint,
+.lock-msg {
     color: var(--warning-amber);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 600;
 }
 
@@ -984,7 +1019,7 @@ body.overcharge .btn-aura {
 }
 
 .form-group label {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.7px;
@@ -997,9 +1032,9 @@ body.overcharge .btn-aura {
     color: var(--bone-white);
     border: 1px solid var(--stone-border);
     border-radius: 5px;
-    padding: 0.75rem 0.85rem;
+    padding: 0.72rem 0.85rem;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     outline: none;
     transition: border-color 0.25s, box-shadow 0.25s;
     width: 100%;
@@ -1025,11 +1060,79 @@ body.overcharge .btn-aura {
     cursor: pointer;
     transition: all 0.25s ease;
     white-space: nowrap;
+    margin-top: 0.65rem;
+    width: 100%;
 }
 
 .btn-logout:hover {
     color: var(--danger-red);
     border-color: var(--danger-red);
+}
+
+/* === MODAL DE CONFIRMACIÓN === */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 250;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(16, 20, 16, 0.96);
+    border: 1.5px solid var(--neon-green);
+    border-radius: 12px;
+    padding: 1.5rem 1.3rem;
+    text-align: center;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.95), 0 0 26px rgba(140, 255, 0, 0.25);
+}
+
+.modal-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.modal-card h2 span {
+    color: var(--neon-green);
+}
+
+.modal-text {
+    font-size: 0.84rem;
+    color: var(--muted-gray);
+    margin-bottom: 1rem;
+}
+
+.modal-summary {
+    background: rgba(5, 7, 5, 0.88);
+    border: 1px solid var(--stone-border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    margin-bottom: 0.95rem;
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.modal-warning {
+    font-size: 0.78rem;
+    color: var(--warning-amber);
+    margin-bottom: 1.15rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.7rem;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 footer {
@@ -1106,8 +1209,8 @@ footer {
     }
 
     .btn-logout {
-        padding: 0.34rem 0.6rem;
-        font-size: 0.66rem;
+        padding: 0.48rem 0.7rem;
+        font-size: 0.68rem;
     }
 
     .profile-widget img {
@@ -1115,21 +1218,24 @@ footer {
         height: 32px;
     }
 
-    .register-main {
-        padding: 1.15rem 0.75rem 2rem;
+    .register-main,
+    .register-container {
+        padding: 1.25rem 0.85rem 2.2rem;
         align-items: center;
     }
 
-    .register-card {
+    .register-card,
+    .register-box {
         width: 100%;
-        max-width: 460px;
+        max-width: 440px;
         margin: 0 auto;
-        padding: 1.25rem 0.95rem;
-        border-radius: 10px;
+        padding: 1.35rem 1rem;
+        border-radius: 12px;
     }
 
     .avatar-ring,
-    .avatar-preview-wrap {
+    .avatar-preview-ring,
+    #avatarRing {
         width: 88px;
         height: 88px;
         min-width: 88px;
@@ -1140,7 +1246,8 @@ footer {
     }
 
     .avatar-ring img,
-    .avatar-preview-wrap img,
+    .avatar-preview-ring img,
+    #avatarRing img,
     #avatarPreview {
         width: 88px !important;
         height: 88px !important;
