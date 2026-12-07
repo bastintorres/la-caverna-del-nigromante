@@ -702,7 +702,7 @@ body.overcharge .btn-aura {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
     width: 100%;
 }
 
@@ -729,6 +729,35 @@ body.overcharge .btn-aura {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+/* Botón eliminar carta — solo visible y manipulable por administrador */
+body:not(.is-admin) .admin-delete-card-btn {
+    display: none !important;
+}
+
+.admin-delete-card-btn {
+    width: 100%;
+    background: rgba(255, 59, 59, 0.14);
+    color: #ff8585;
+    border: 1.5px solid var(--danger-red);
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 59, 59, 0.22);
+    transition: all 0.22s ease;
+}
+
+.admin-delete-card-btn:hover {
+    background: var(--danger-red);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(255, 59, 59, 0.75);
+    transform: translateY(-1px);
 }
 
 .zoom-modal-overlay {

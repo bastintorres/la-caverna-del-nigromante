@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cartas MC | La Caverna del Nigromante</title>
+    <title>Cartas | La Caverna del Nigromante</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
     <link rel="canonical" href="https://www.lacavernadelnigromanteV.com/cartas.html">
@@ -24,7 +24,7 @@
             <a href="proxima-fecha.html" id="navDateLink" class="gated-nav">Próxima Fecha</a>
             <a href="tabla.html" id="navTableLink" class="gated-nav">Podio y Tabla</a>
             <a href="fechas.html" id="navDatesHistoryLink" class="gated-nav admin-only-nav hidden">Fechas</a>
-            <a href="fechas.html#admin-panel" id="navAdminPanelLink" class="gated-nav admin-only-nav hidden">Administrador</a>
+            <a href="administrador.html" id="navAdminPanelLink" class="gated-nav admin-only-nav hidden">Administrador</a>
             <a href="cartas.html" id="navCardsLink" class="gated-nav">Cartas</a>
             <a href="registro.html" id="navRegisterLink" class="gated-nav">Editar Perfil</a>
             <button id="auraToggle" class="btn-aura" type="button">Aura: Normal</button>
@@ -41,20 +41,18 @@
         <h1 class="section-title">CARTAS DE <span>COMPETIDORES</span></h1>
         <p class="subtitle">Haz clic sobre cualquier carta para verla en grande.</p>
 
-        <!-- Grilla de Cartas -->
-        <div class="cards-grid" id="cardsGrid"></div>
+        <div id="cardsGrid" class="cards-grid"></div>
 
         <div class="cta-group">
-            <a href="tabla.html" class="btn-secondary">Ver Podio y Tabla</a>
+            <a href="tabla.html" class="btn-primary">Ver Podio y Tabla</a>
             <a href="index.html" class="btn-secondary">← Volver al Inicio</a>
         </div>
     </main>
 
-    <!-- Visor en grande al seleccionar una carta -->
-    <div id="cardZoomModal" class="zoom-modal-overlay hidden" role="dialog" aria-modal="true">
-        <div class="zoom-modal-box" id="zoomModalBox">
-            <button type="button" id="closeZoomModalBtn" class="zoom-close-btn" aria-label="Cerrar carta">✕</button>
-            <img id="zoomModalImage" src="logo.jpg" alt="Carta ampliada">
+    <div id="cardZoomModal" class="zoom-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada de carta">
+        <div id="cardZoomBox" class="zoom-modal-box">
+            <button type="button" id="closeCardZoomBtn" class="zoom-close-btn" aria-label="Cerrar vista ampliada">✕</button>
+            <img id="cardZoomImg" src="logo.jpg" alt="Carta ampliada">
         </div>
     </div>
 
@@ -64,6 +62,7 @@
             <p>CREADORA DEL LOGO: <span class="credit-rojita">ROJITA MC 🧟</span></p>
             <p>CREADOR DE LA PÁGINA: <span class="credit-radio">RADIACTIVO MC ☢️</span></p>
         </div>
+
         <p class="footer-copy">© 2026 La Caverna del Nigromante — www.lacavernadelnigromanteV.com</p>
     </footer>
 
