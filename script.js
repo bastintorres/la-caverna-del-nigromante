@@ -151,8 +151,14 @@ const savedProfile = savedProfileRaw ? JSON.parse(savedProfileRaw) : null;
 const isRegistered = Boolean(savedProfile && savedProfile.aka && savedProfile.avatar);
 const isDeveloper = Boolean(isRegistered && isAdminAka(savedProfile.aka));
 
+if (isDeveloper) {
+    document.body.classList.add('is-admin');
+} else {
+    document.body.classList.remove('is-admin');
+}
+
 const protectedPages = ['proxima-fecha.html', 'tabla.html', 'cartas.html'];
-const adminOnlyPages = ['fechas.html'];
+const adminOnlyPages = ['fechas.html', 'administrador.html'];
 const currentPageName = window.location.pathname.split('/').pop() || 'index.html';
 
 if (!isRegistered && (protectedPages.includes(currentPageName) || adminOnlyPages.includes(currentPageName))) {
@@ -540,6 +546,14 @@ if (nextDateFlyerImg) {
     nextDateFlyerImg.src = getNextDateFlyer();
 }
 
+const nextDateFlyerDisplay = document.getElementById('nextDateFlyerDisplay');
+if (nextDateFlyerDisplay) {
+    const flyerSrc = getNextDateFlyer();
+    nextDateFlyerDisplay.innerHTML = `
+        <img src="${flyerSrc}" alt="Flyer próxima fecha" style="width:100%;max-width:760px;border-radius:12px;border:2px solid var(--neon-green);box-shadow:0 12px 30px rgba(0,0,0,0.88);">
+    `;
+}
+
 // MCs, Crews y Zonas pre-cargados en JavaScript (todos en 0 PTS)
 const defaultNewCards = [
     {
@@ -851,7 +865,7 @@ function renderStandingsView(sourceCards) {
     }
 }
 
-// Apartado Administrador (fechas.html#admin-panel)
+// Apartado Administrador (fechas.html y administrador.html)
 const devFlyerStudio = document.getElementById('devFlyerStudio');
 const devFlyerForm = document.getElementById('devFlyerForm');
 const devFlyerImageInput = document.getElementById('devFlyerImageInput');
@@ -877,6 +891,8 @@ const podiumThirdSelect = document.getElementById('podiumThirdSelect');
 const savePodiumRoundBtn = document.getElementById('savePodiumRoundBtn');
 const resetPodiumRoundBtn = document.getElementById('resetPodiumRoundBtn');
 
+const datesHistoryList = document.getElementById('datesHistoryList');
+
 let uploadedFlyerImage = null;
 let uploadedDevCardImage = null;
 let uploadedDevCardFileName = '';
@@ -896,13 +912,36 @@ function clearDevCardForm() {
     uploadedDevCardImage = null;
     uploadedDevCardFileName = '';
     currentEditingImage = 'logo.jpg';
-    devCardImgPreview.src = 'logo.jpg';
+    if (devCardImgPreview) devCardImgPreview.src = 'logo.jpg';
     if (devCardImageInput) devCardImageInput.value = '';
     syncPreviewColor();
-    deleteDevCardBtn.classList.add('hidden');
+    if (deleteDevCardBtn) deleteDevCardBtn.classList.add('hidden');
+}
+
+function renderDatesHistory() {
+    if (!datesHistoryList) return;
+    const history = getDatesHistoryData();
+    if (!history.length) {
+        datesHistoryList.innerHTML = `<div class="podium-card"><div class="podium-pts">Aún no hay fechas guardadas.</div></div>`;
+        return;
+    }
+
+    datesHistoryList.innerHTML = history.map((item) => {
+        const p1 = item.firstMc ? item.firstMc.aka : 'Próximamente';
+        const p2 = item.secondMc ? item.secondMc.aka : 'Próximamente';
+        const p3 = item.thirdMc ? item.thirdMc.aka : 'Próximamente';
+        return `
+            <div class="podium-card" style="align-items:flex-start;">
+                <div class="podium-place">${item.roundName || 'Fecha'}</div>
+                <div class="podium-pts">🥇 1°: <strong>${p1}</strong> · 🥈 2°: <strong>${p2}</strong> · 🥉 3°: <strong>${p3}</strong></div>
+            </div>
+        `;
+    }).join('');
 }
 
 function renderAdminEditor(sourceCards) {
+    renderDatesHistory();
+
     if (!isDeveloper) {
         if (devFlyerStudio) devFlyerStudio.remove();
         if (devCardStudio) devCardStudio.remove();
@@ -949,7 +988,7 @@ function renderAdminEditor(sourceCards) {
 
     if (devPointsEditorList) {
         devPointsEditorList.innerHTML = enrichedRoster.map((mc) => `
-            <div class="dev-point-item">
+            <div class="dev-point-item" data-mc-id="${mc.id}">
                 <div class="dev-point-header">
                     <div class="card-fragment-box mini" style="--card-accent: ${mc.accent || '#8cff00'};">
                         <img src="${mc.image || 'logo.jpg'}" alt="${mc.aka}">
@@ -957,375 +996,269 @@ function renderAdminEditor(sourceCards) {
                     <span>${mc.aka}</span>
                 </div>
                 <div class="dev-point-fields">
-                    <input type="text" id="aka-${mc.id}" value="${mc.aka}" placeholder="MC / AKA">
-                    <input type="text" id="crew-${mc.id}" value="${mc.crew}" placeholder="Crew">
-                    <input type="text" id="city-${mc.id}" value="${mc.city}" placeholder="Zona">
-                    <input type="number" id="pts-${mc.id}" min="0" value="${mc.pts}" placeholder="PTS">
+                    <input type="text" class="mc-crew-input" value="${mc.crew || ''}" placeholder="Crew">
+                    <input type="text" class="mc-city-input" value="${mc.city || ''}" placeholder="Ciudad">
                 </div>
                 <div class="dev-point-controls">
-                    <button type="button" class="btn-secondary btn-mini" data-save-row-id="${mc.id}">Guardar Fila</button>
-                    <button type="button" class="btn-logout" data-edit-card-id="${mc.id}">Editar Carta</button>
+                    <input type="number" class="mc-pts-input" value="${mc.pts || 0}" style="width:76px;background:var(--bg-stone);color:var(--bone-white);border:1px solid var(--stone-border);border-radius:4px;padding:0.35rem 0.45rem;font-family:'Montserrat',sans-serif;font-size:0.78rem;">
+                    <button type="button" class="btn-primary btn-mini save-mc-row-btn">Guardar</button>
                 </div>
             </div>
         `).join('');
-
-        devPointsEditorList.querySelectorAll('[data-save-row-id]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.dataset.saveRowId;
-                const akaEl = document.getElementById(`aka-${targetId}`);
-                const crewEl = document.getElementById(`crew-${targetId}`);
-                const cityEl = document.getElementById(`city-${targetId}`);
-                const ptsEl = document.getElementById(`pts-${targetId}`);
-                if (!akaEl || !crewEl || !cityEl || !ptsEl) return;
-
-                const newAka = akaEl.value.trim() || 'MC';
-                const newCrew = crewEl.value.trim() || 'Sin Crew';
-                const newCity = cityEl.value.trim() || 'Valparaíso';
-                const newPts = Math.max(0, Number(ptsEl.value) || 0);
-
-                const allCurrent = getCardsDataSync();
-                const updatedCards = allCurrent.map((item) =>
-                    item.id === targetId
-                        ? { ...item, aka: newAka, crew: newCrew, city: newCity, pts: newPts }
-                        : item
-                );
-                saveCardsData(updatedCards);
-                renderAdminEditor(updatedCards);
-            });
-        });
-
-        devPointsEditorList.querySelectorAll('[data-edit-card-id]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const allCurrent = getCardsDataSync();
-                const target = allCurrent.find((c) => c.id === btn.dataset.editCardId);
-                if (!target || !devCardStudio) return;
-
-                devCardId.value = target.id;
-                devCardColor.value = target.accent || '#00d856';
-                uploadedDevCardImage = null;
-                uploadedDevCardFileName = target.fileName || '';
-                currentEditingImage = target.image || 'logo.jpg';
-                devCardImgPreview.src = currentEditingImage;
-                if (devCardImageInput) devCardImageInput.value = '';
-                syncPreviewColor();
-                deleteDevCardBtn.classList.remove('hidden');
-                devCardStudio.scrollIntoView({ behavior: 'smooth' });
-            });
-        });
     }
 }
 
-if (devFlyerForm && isDeveloper) {
-    if (devFlyerImageInput) {
-        devFlyerImageInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            compressImageFile(file, 1200, 800, 0.85, (processedUrl) => {
-                uploadedFlyerImage = processedUrl;
-                if (devFlyerImgPreview) {
-                    devFlyerImgPreview.src = uploadedFlyerImage;
-                }
-            });
+if (devFlyerImageInput) {
+    devFlyerImageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 1280, 1280, 0.85, (dataUrl) => {
+            uploadedFlyerImage = dataUrl;
+            if (devFlyerImgPreview) devFlyerImgPreview.src = dataUrl;
         });
-    }
+    });
+}
 
+if (devFlyerForm) {
     devFlyerForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const chosenFlyer = uploadedFlyerImage || getNextDateFlyer();
-        saveNextDateFlyer(chosenFlyer);
-        window.location.href = 'proxima-fecha.html';
+        if (!isDeveloper) return;
+        const finalFlyer = uploadedFlyerImage || getNextDateFlyer();
+        saveNextDateFlyer(finalFlyer);
+        if (nextDateFlyerImg) nextDateFlyerImg.src = finalFlyer;
+        if (nextDateFlyerDisplay) {
+            nextDateFlyerDisplay.innerHTML = `
+                <img src="${finalFlyer}" alt="Flyer próxima fecha" style="width:100%;max-width:760px;border-radius:12px;border:2px solid var(--neon-green);box-shadow:0 12px 30px rgba(0,0,0,0.88);">
+            `;
+        }
+        window.alert('Flyer de Próxima Fecha actualizado.');
     });
 }
 
-if (savePodiumRoundBtn && isDeveloper) {
-    savePodiumRoundBtn.addEventListener('click', () => {
-        const roster = getCardsDataSync().map((mc, idx) => enrichCardWithProfileData(mc, idx));
-        const updatedRound = {
-            roundName: (podiumRoundInput && podiumRoundInput.value.trim()) || 'Fecha 1',
-            firstId: (podiumFirstSelect && podiumFirstSelect.value) || '',
-            secondId: (podiumSecondSelect && podiumSecondSelect.value) || '',
-            thirdId: (podiumThirdSelect && podiumThirdSelect.value) || ''
+if (devCardColor) {
+    devCardColor.addEventListener('change', syncPreviewColor);
+    syncPreviewColor();
+}
+
+if (devCardImageInput) {
+    devCardImageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        uploadedDevCardFileName = file.name || '';
+        compressImageFile(file, 900, 1200, 0.84, (dataUrl) => {
+            uploadedDevCardImage = dataUrl;
+            currentEditingImage = dataUrl;
+            if (devCardImgPreview) devCardImgPreview.src = dataUrl;
+        });
+    });
+}
+
+if (resetDevFormBtn) {
+    resetDevFormBtn.addEventListener('click', clearDevCardForm);
+}
+
+if (devCardForm) {
+    devCardForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isDeveloper) return;
+
+        const cards = getCardsDataSync();
+        const chosenColor = (devCardColor && devCardColor.value) || '#00d856';
+        const chosenImage = uploadedDevCardImage || currentEditingImage || 'logo.jpg';
+        const detectedName = cleanFileNameToAka(uploadedDevCardFileName) || `MC ${cards.length + 1}`;
+
+        const newCard = {
+            id: `card-${Date.now()}`,
+            aka: detectedName,
+            fileName: uploadedDevCardFileName,
+            crew: 'Sin Crew',
+            city: 'Valparaíso',
+            pts: 0,
+            accent: chosenColor,
+            image: chosenImage
         };
-        savePodiumRoundData(updatedRound);
-        upsertDateInHistory(updatedRound, roster);
-        renderAdminEditor(getCardsDataSync());
-        renderDatesHistorySection();
-        renderStandingsView(getCardsDataSync());
+
+        const updatedCards = [...cards, newCard];
+        saveCardsData(updatedCards);
+        clearDevCardForm();
+        renderCardsGrid(updatedCards);
+        renderStandingsView(updatedCards);
+        renderAdminEditor(updatedCards);
+        window.alert('Carta guardada correctamente.');
     });
 }
 
-if (resetPodiumRoundBtn && isDeveloper) {
+if (devPointsEditorList) {
+    devPointsEditorList.addEventListener('click', (e) => {
+        const saveRowBtn = e.target.closest('.save-mc-row-btn');
+        if (!saveRowBtn || !isDeveloper) return;
+
+        const rowEl = saveRowBtn.closest('.dev-point-item');
+        if (!rowEl) return;
+
+        const mcId = rowEl.getAttribute('data-mc-id');
+        const crewVal = (rowEl.querySelector('.mc-crew-input')?.value || '').trim() || 'Sin Crew';
+        const cityVal = (rowEl.querySelector('.mc-city-input')?.value || '').trim() || 'Valparaíso';
+        const ptsVal = parseInt(rowEl.querySelector('.mc-pts-input')?.value || '0', 10) || 0;
+
+        const cards = getCardsDataSync();
+        const updated = cards.map((item) => item.id === mcId
+            ? { ...item, crew: crewVal, city: cityVal, pts: ptsVal }
+            : item
+        );
+
+        saveCardsData(updated);
+        renderStandingsView(updated);
+        renderAdminEditor(updated);
+    });
+}
+
+if (savePodiumRoundBtn) {
+    savePodiumRoundBtn.addEventListener('click', () => {
+        if (!isDeveloper) return;
+        const roundName = (podiumRoundInput?.value || 'Fecha 1').trim() || 'Fecha 1';
+        const roundObj = {
+            roundName,
+            firstId: podiumFirstSelect?.value || '',
+            secondId: podiumSecondSelect?.value || '',
+            thirdId: podiumThirdSelect?.value || ''
+        };
+        savePodiumRoundData(roundObj);
+        const cards = getCardsDataSync().map((mc, idx) => enrichCardWithProfileData(mc, idx));
+        upsertDateInHistory(roundObj, cards);
+        renderStandingsView(cards);
+        renderAdminEditor(cards);
+        window.alert('Podio de jornada guardado.');
+    });
+}
+
+if (resetPodiumRoundBtn) {
     resetPodiumRoundBtn.addEventListener('click', () => {
-        const roster = getCardsDataSync().map((mc, idx) => enrichCardWithProfileData(mc, idx));
-        const currentRoundName = (podiumRoundInput && podiumRoundInput.value.trim()) || 'Fecha 1';
-        const resetRound = {
-            roundName: currentRoundName,
+        if (!isDeveloper) return;
+        const roundName = (podiumRoundInput?.value || 'Fecha 1').trim() || 'Fecha 1';
+        const roundObj = {
+            roundName,
             firstId: '',
             secondId: '',
             thirdId: ''
         };
-        savePodiumRoundData(resetRound);
-        upsertDateInHistory(resetRound, roster);
-        renderAdminEditor(getCardsDataSync());
-        renderDatesHistorySection();
-        renderStandingsView(getCardsDataSync());
-    });
-}
-
-if (devCardForm && isDeveloper) {
-    syncPreviewColor();
-
-    if (devCardColor) {
-        devCardColor.addEventListener('change', syncPreviewColor);
-    }
-
-    if (devCardImageInput) {
-        devCardImageInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            uploadedDevCardFileName = file.name || '';
-            compressImageFile(file, 820, 1100, 0.84, (processedUrl) => {
-                uploadedDevCardImage = processedUrl;
-                devCardImgPreview.src = uploadedDevCardImage;
-            });
-        });
-    }
-
-    if (resetDevFormBtn) {
-        resetDevFormBtn.addEventListener('click', clearDevCardForm);
-    }
-
-    if (deleteDevCardBtn) {
-        deleteDevCardBtn.addEventListener('click', () => {
-            const idToDelete = devCardId.value;
-            if (!idToDelete) return;
-            const updated = getCardsDataSync().filter((c) => c.id !== idToDelete);
-            saveCardsData(updated);
-            clearDevCardForm();
-            renderAdminEditor(updated);
-        });
-    }
-
-    devCardForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const cards = getCardsDataSync();
-        const existingId = devCardId.value;
-        const finalImage = uploadedDevCardImage || currentEditingImage || 'logo.jpg';
-        const existingCard = existingId ? cards.find((c) => c.id === existingId) : null;
-        const cardNumber = existingId
-            ? cards.findIndex((c) => c.id === existingId) + 1
-            : cards.length + 1;
-
-        const derivedFromFile = cleanFileNameToAka(uploadedDevCardFileName);
-        const finalAka = derivedFromFile || existingCard?.aka || `MC ${cardNumber}`;
-
-        const cardObj = {
-            id: existingId || `card-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-            aka: finalAka,
-            crew: existingCard?.crew || 'Sin Crew',
-            city: existingCard?.city || 'Valparaíso',
-            pts: typeof existingCard?.pts === 'number' ? existingCard.pts : 0,
-            accent: devCardColor.value || '#00d856',
-            image: finalImage,
-            fileName: uploadedDevCardFileName || existingCard?.fileName || ''
-        };
-
-        if (existingId) {
-            const idx = cards.findIndex((c) => c.id === existingId);
-            if (idx >= 0) {
-                cards[idx] = cardObj;
-            } else {
-                cards.push(cardObj);
-            }
-        } else {
-            cards.push(cardObj);
-        }
-
-        saveCardsData(cards);
+        savePodiumRoundData(roundObj);
+        const cards = getCardsDataSync().map((mc, idx) => enrichCardWithProfileData(mc, idx));
+        renderStandingsView(cards);
         renderAdminEditor(cards);
-        clearDevCardForm();
-
-        if (saveDevCardBtn) {
-            const originalText = saveDevCardBtn.textContent;
-            saveDevCardBtn.textContent = '✓ Guardado';
-            setTimeout(() => {
-                saveDevCardBtn.textContent = originalText;
-            }, 1200);
-        }
     });
 }
 
-// Apartado de Fechas (fechas.html)
-const datesHistoryList = document.getElementById('datesHistoryList');
-
-function renderDatesHistorySection() {
-    if (!datesHistoryList || !isDeveloper) return;
-
-    const history = getDatesHistoryData();
-
-    if (!history.length) {
-        datesHistoryList.innerHTML = `
-            <div class="fecha-empty-msg">
-                Aún no has guardado fechas en el historial. Elige la jornada (Fecha 1, Fecha 2, etc.) en el panel de abajo y haz clic en <strong>Guardar Podio Jornada</strong>.
-            </div>
-        `;
-        return;
-    }
-
-    const medals = ['🥇 1° LUGAR', '🥈 2° LUGAR', '🥉 3° LUGAR'];
-
-    datesHistoryList.innerHTML = history.map((entry, hIdx) => {
-        const slots = [entry.firstMc, entry.secondMc, entry.thirdMc];
-        const slotsHtml = medals.map((label, sIdx) => {
-            const mc = slots[sIdx];
-            if (!mc) {
-                return `
-                    <div class="podium-card rank-${sIdx + 1}">
-                        <span class="podium-place">${label}</span>
-                        <div class="podium-tbd-badge">?</div>
-                        <div class="podium-graffiti-tbd">PRÓXIMAMENTE</div>
-                        <div class="podium-pts">${entry.roundName}</div>
-                    </div>
-                `;
-            }
-            return `
-                <div class="podium-card rank-${sIdx + 1}">
-                    <span class="podium-place">${label}</span>
-                    <img src="${mc.image || 'logo.jpg'}" alt="${mc.aka}" class="podium-avatar">
-                    <div class="podium-aka">${mc.aka}</div>
-                    <div class="podium-pts">${mc.crew || 'Sin Crew'} · ${mc.city || 'Valparaíso'}</div>
-                </div>
-            `;
-        }).join('');
-
-        return `
-            <article class="fecha-history-card">
-                <div class="fecha-history-header">
-                    <h2 class="fecha-history-title">${entry.roundName.toUpperCase()}</h2>
-                    <div class="fecha-history-actions">
-                        <button type="button" class="btn-secondary btn-mini" data-load-fecha="${hIdx}">Mostrar en Podio</button>
-                        <button type="button" class="btn-logout" data-del-fecha="${hIdx}">Eliminar</button>
-                    </div>
-                </div>
-                <div class="podium-grid">${slotsHtml}</div>
-            </article>
-        `;
-    }).join('');
-
-    datesHistoryList.querySelectorAll('[data-load-fecha]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const item = history[Number(btn.dataset.loadFecha)];
-            if (!item) return;
-            savePodiumRoundData({
-                roundName: item.roundName,
-                firstId: item.firstId || '',
-                secondId: item.secondId || '',
-                thirdId: item.thirdId || ''
-            });
-            window.location.href = 'tabla.html';
-        });
-    });
-
-    datesHistoryList.querySelectorAll('[data-del-fecha]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.delFecha);
-            const updated = history.filter((_, i) => i !== idx);
-            saveDatesHistoryData(updated);
-            renderDatesHistorySection();
-        });
-    });
-}
-
-// Sección de Cartas (cartas.html)
+// Cartas de Competidores (cartas.html) + Zoom + Botón Eliminar exclusivo de Administrador
 const cardsGrid = document.getElementById('cardsGrid');
 const cardZoomModal = document.getElementById('cardZoomModal');
-const zoomModalBox = document.getElementById('zoomModalBox');
-const zoomModalImage = document.getElementById('zoomModalImage');
-const closeZoomModalBtn = document.getElementById('closeZoomModalBtn');
+const cardZoomBox = document.getElementById('cardZoomBox');
+const cardZoomImg = document.getElementById('cardZoomImg');
+const closeCardZoomBtn = document.getElementById('closeCardZoomBtn');
 
-function openZoomModal(imageSrc, accentColor) {
-    if (!cardZoomModal || !zoomModalImage) return;
-    zoomModalImage.src = imageSrc || 'logo.jpg';
-    if (zoomModalBox) {
-        zoomModalBox.style.setProperty('--card-accent', accentColor || '#8cff00');
+function openCardZoom(card) {
+    if (!cardZoomModal || !cardZoomImg || !card) return;
+    const accent = card.accent || '#8cff00';
+    cardZoomImg.src = card.image || 'logo.jpg';
+    cardZoomImg.alt = card.aka ? `Carta de ${card.aka}` : 'Carta ampliada';
+    if (cardZoomBox) {
+        cardZoomBox.style.setProperty('--card-accent', accent);
     }
     cardZoomModal.classList.remove('hidden');
 }
 
-function closeZoomModal() {
+function closeCardZoom() {
     if (!cardZoomModal) return;
     cardZoomModal.classList.add('hidden');
 }
 
-if (closeZoomModalBtn) {
-    closeZoomModalBtn.addEventListener('click', closeZoomModal);
+if (closeCardZoomBtn) {
+    closeCardZoomBtn.addEventListener('click', closeCardZoom);
 }
 
 if (cardZoomModal) {
-    cardZoomModal.addEventListener('click', (e) => {
-        if (e.target === cardZoomModal) {
-            closeZoomModal();
+    cardZoomModal.addEventListener('click', (event) => {
+        if (event.target === cardZoomModal) {
+            closeCardZoom();
         }
     });
 }
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeZoomModal();
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && cardZoomModal && !cardZoomModal.classList.contains('hidden')) {
+        closeCardZoom();
     }
 });
 
-function renderCardsGridFromArray(cards) {
+function renderCardsGrid(sourceCards) {
     if (!cardsGrid) return;
+    const cards = Array.isArray(sourceCards) ? sourceCards : getCardsDataSync();
 
-    cardsGrid.innerHTML = cards.map((mc, idx) => {
-        const accent = mc.accent || '#00d856';
-        const imgSrc = mc.image || 'logo.jpg';
-        const labelAka = extractAkaFromCard(mc, idx);
+    cardsGrid.innerHTML = cards.map((card, index) => {
+        const accent = card.accent || '#8cff00';
+        const cardId = card.id || `card-${index}`;
+        const label = card.aka ? `Carta de ${card.aka}` : `Carta ${index + 1}`;
+        const deleteBtnHtml = isDeveloper
+            ? `<button type="button" class="admin-delete-card-btn" data-delete-card-id="${cardId}">🗑️ Eliminar carta</button>`
+            : '';
+
         return `
-            <div class="mc-card-tile">
-                <button type="button" class="mc-card-art-only" style="--card-accent: ${accent};" data-zoom-index="${idx}" title="Ver carta en grande">
-                    <img src="${imgSrc}" alt="${labelAka}">
+            <div class="mc-card-tile" style="--card-accent: ${accent};">
+                <button type="button" class="mc-card-art-only" data-zoom-card-id="${cardId}" aria-label="Ver ${label} en grande">
+                    <img src="${card.image || 'logo.jpg'}" alt="${label}">
                 </button>
+                ${deleteBtnHtml}
             </div>
         `;
     }).join('');
+}
 
-    cardsGrid.querySelectorAll('.mc-card-art-only').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.zoomIndex);
-            const selected = cards[idx];
-            if (selected) {
-                openZoomModal(selected.image || 'logo.jpg', selected.accent || '#8cff00');
+if (cardsGrid) {
+    cardsGrid.addEventListener('click', (event) => {
+        const deleteBtn = event.target.closest('.admin-delete-card-btn');
+        if (deleteBtn) {
+            event.stopPropagation();
+            if (!isDeveloper) return;
+
+            const targetId = deleteBtn.getAttribute('data-delete-card-id');
+            const currentCards = getCardsDataSync();
+            const cardToDelete = currentCards.find((c, i) => (c.id || `card-${i}`) === targetId);
+            const cardName = cardToDelete && cardToDelete.aka ? ` de ${cardToDelete.aka}` : '';
+
+            if (!window.confirm(`¿Seguro que deseas eliminar la carta${cardName}?`)) {
+                return;
             }
-        });
+
+            const updatedCards = currentCards.filter((c, i) => (c.id || `card-${i}`) !== targetId);
+            saveCardsData(updatedCards);
+            renderCardsGrid(updatedCards);
+            renderStandingsView(updatedCards);
+            if (isDeveloper) {
+                renderAdminEditor(updatedCards);
+            }
+            return;
+        }
+
+        const zoomBtn = event.target.closest('.mc-card-art-only');
+        if (zoomBtn) {
+            const targetId = zoomBtn.getAttribute('data-zoom-card-id');
+            const currentCards = getCardsDataSync();
+            const foundCard = currentCards.find((c, i) => (c.id || `card-${i}`) === targetId);
+            if (foundCard) {
+                openCardZoom(foundCard);
+            }
+        }
     });
 }
 
-async function initPage() {
+(async function initApp() {
     const idbCards = await readCardsFromIdb();
-    const initialCards = idbCards || getCardsDataSync();
-    memoryCardsFallback = [...initialCards];
-    if (idbCards) {
-        safeSetItem(STORAGE_CARDS_LIST, JSON.stringify(initialCards));
+    const initialCards = idbCards && idbCards.length > 0 ? idbCards : getCardsDataSync();
+    if (idbCards && idbCards.length > 0) {
+        memoryCardsFallback = [...idbCards];
     }
 
-    if (podiumGrid || standingsTableBody) {
-        renderStandingsView(initialCards);
-    }
-
-    if (devFlyerStudio || devCardStudio || devTableStudio) {
-        renderAdminEditor(initialCards);
-    }
-
-    if (datesHistoryList) {
-        renderDatesHistorySection();
-    }
-
-    if (cardsGrid) {
-        renderCardsGridFromArray(initialCards);
-    }
-}
-
-initPage();
+    renderCardsGrid(initialCards);
+    renderStandingsView(initialCards);
+    renderAdminEditor(initialCards);
+})();
